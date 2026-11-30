@@ -80,6 +80,33 @@ AIが生成したコードも、実際の動作確認や修正を通じて検証
 
 本プロジェクトを通して、AIを単に利用するだけでなく、課題を具体化して適切な指示を与え、生成された成果物を評価・改善する開発プロセスを経験しました。
 
+## スクリーンショット
+
+VRC Memory Bridge の iPhone（Expo Go）実機画面です。アプリの写真整理・閲覧と、招待制の共有アルバム機能を紹介します。
+
+### 写真の閲覧・整理
+
+<p align="center">
+  <img src="docs/screenshots/01-photo-gallery.webp" alt="撮影月ごとに写真を一覧表示" width="230" />
+  <img src="docs/screenshots/02-favorites.webp" alt="お気に入り写真の一覧" width="230" />
+  <img src="docs/screenshots/04-personal-album.webp" alt="個人アルバム内の写真" width="230" />
+</p>
+
+### 共有アルバム
+
+<p align="center">
+  <img src="docs/screenshots/05-shared-albums.webp" alt="共有アルバムの一覧" width="230" />
+  <img src="docs/screenshots/06-shared-album-management.webp" alt="共有アルバムの管理・招待画面" width="230" />
+</p>
+
+### アルバム管理
+
+<p align="center">
+  <img src="docs/screenshots/03-album-list.webp" alt="個人アルバム作成と一覧" width="230" />
+</p>
+
+> 画面は開発中のバージョンです。スクリーンショットに含まれる写真・アバター等の権利はそれぞれの権利者に帰属します。
+
 ## English overview
 
 VRC Memory Bridge is a personal project for syncing VRChat screenshots from a Windows PC to a mobile gallery. It combines a Python Windows uploader, an Expo/React Native client, and Supabase for authentication, private photo storage, and invite-only shared albums. The public source is a development snapshot, not a hosted service or production release.
