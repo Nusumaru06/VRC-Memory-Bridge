@@ -64,6 +64,22 @@ docs/                     # セットアップと公開準備の注意
 - Supabaseの公開キー自体はクライアント用ですが、設定の流出を避けるため実ファイルは除外しています。RLS設定がアクセス制御の要です。
 - クラウドの無料枠・配布条件は変更されるため、実運用前に最新の料金や設定をご確認ください。
 
+## AIを活用した開発について
+
+本プロジェクトでは、ChatGPTを開発支援ツールとして活用しています。
+
+AIを利用して設計案の検討、コードの生成・修正、不具合の原因分析などを行い、実際のWindows PCやiPhoneで動作確認を繰り返しながら開発を進めました。
+
+特に、写真の自動同期、アルバム管理、スワイプ操作の改善、共有機能の実装では、実際に使用して発見した問題をもとに改善方針を決定し、AIを活用して修正と検証を重ねています。
+
+**開発における役割分担**
+- **開発者（本人）：** 課題の発見、要件定義、機能・UIの仕様決定、開発環境の構築、実機テスト、改善点の洗い出し
+- **AI（ChatGPT）：** 設計支援、コード生成・修正、エラー解析、実装方法の提案
+
+AIが生成したコードも、実際の動作確認や修正を通じて検証し、目的に合うアプリとなるよう開発を進めています。
+
+本プロジェクトを通して、AIを単に利用するだけでなく、課題を具体化して適切な指示を与え、生成された成果物を評価・改善する開発プロセスを経験しました。
+
 ## English overview
 
 VRC Memory Bridge is a personal project for syncing VRChat screenshots from a Windows PC to a mobile gallery. It combines a Python Windows uploader, an Expo/React Native client, and Supabase for authentication, private photo storage, and invite-only shared albums. The public source is a development snapshot, not a hosted service or production release.
