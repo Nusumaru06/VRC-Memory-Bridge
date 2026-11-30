@@ -1,0 +1,73 @@
+# VRC Memory Bridge 📸
+
+**VRChatのPCスクリーンショットをスマホで閲覧・整理・共有する個人開発プロジェクト。**
+
+Windowsの写真フォルダを監視するPythonアップローダー、Expo / React Nativeのモバイルアプリ、Supabaseの認証・データ管理で構成しています。現在は友人間のクローズドテスト段階です。
+
+> **公開について**: このリポジトリはソースコードの紹介用です。クラウドサービスやアプリを公開ホスティングしているわけではありません。各自のSupabase設定が必要です。インストーラー・APK・iOS配布ビルドは含みません。
+
+## 主な機能（実装済み）
+
+- Windows PCで写真を自動検出してクラウドへアップロード
+- Windows GUIからのログイン・同期状態確認・Windowsログイン時の自動起動
+- スマホで写真一覧と月別閲覧、個人アルバム、お気に入り
+- 詳細画面の左右スワイプ・上下スワイプ・ピンチズーム
+- 招待制共有アルバムの作成、写真追加・閲覧、メンバー管理
+- Supabase Authでユーザー単位のログイン
+
+## 技術スタック
+
+| 領域 | 技術 |
+| --- | --- |
+| モバイル | React Native, Expo, TypeScript |
+| Windows同期 | Python, Tkinter, Windows Credential Manager (利用可能な環境) |
+| 認証 / DB / 写真保管 | Supabase Auth, PostgreSQL, Supabase Storage |
+| アクセス制御 | PostgreSQL Row Level Security (RLS) |
+
+## 構成
+
+```text
+mobile/                   # Expoモバイルアプリ
+windows/                  # Pythonアップローダー・GUI
+supabase/schema.sql       # 個人写真・個人アルバム用初期スキーマ
+tests/                    # Windows側テスト
+docs/                     # セットアップと公開準備の注意
+```
+
+**共有アルバムの追加SQLについて:** アップロードされた最新版ZIPには、既存環境で実行した `shared_albums_v080.sql` が同梱されていません。そのため、この公開用ZIPにも含めていません。共有機能を新しいSupabaseプロジェクトで再現するには、そのSQLを別途復元・監査する必要があります。**`schema.sql` だけでは共有機能は動作しません。**
+
+## セットアップ（開発用）
+
+1. Supabaseプロジェクトを用意し、`supabase/schema.sql` をSQL Editorで実行します。共有機能を使う場合は、上記の追加SQLとRLSポリシーが必要です。
+2. `mobile/.env.example` を `mobile/.env` にコピーし、自分のSupabase Project URLと **publishable/anonキー** を入力します。`service_role`キーは絶対に入れません。
+3. `cd mobile` で `npm ci` を実行してから `npx expo start --tunnel` で起動します。Expo GoとのSDK互換性に注意してください。
+4. Windows版は `windows/config.example.json` を `windows/config.json` にコピーし、Supabase URL・公開キー・VRChat写真フォルダを設定します。Python環境で `python windows/bridge_gui.pyw` を起動します。Windows起動時の自動実行やGUI起動はWindowsの環境・保護設定に左右されます。
+
+## 開発中に工夫した点
+
+- 撮影日時の扱いを改善し、後からコピーした画像でも月別表示できるようにした
+- 写真選択・共有画面をサムネイル中心のUIへ変更し、ファイル名を表に出さないようにした
+- 個人アルバムと共有アルバムのジェスチャー操作を統一した
+- 元のWindows写真は消さず、クラウド側の削除や整理と切り離した
+
+## 今後の計画（**未実装**）
+
+- 写真をWebP等へ変換してアップロード容量を抑える
+- 当月・前月・お気に入り・共有中の写真を保持し、それ以外を安全に整理する月次ローテーション
+- 写真ストレージの移行と無料枠を超えないための容量制御
+- Android配布用ビルド、iPhone向けPWAの検証
+
+## 動作確認とセキュリティ
+
+- モバイルとWindowsでの操作・写真共有は開発者による手元テストを実施していますが、第三者によるセキュリティ監査・全環境での動作保証はありません。
+- `mobile/.env`、`windows/config.json`、`windows/upload_history.json`、ローカルの写真やトークンを公開しないでください。
+- Supabaseの公開キー自体はクライアント用ですが、設定の流出を避けるため実ファイルは除外しています。RLS設定がアクセス制御の要です。
+- クラウドの無料枠・配布条件は変更されるため、実運用前に最新の料金や設定をご確認ください。
+
+## English overview
+
+VRC Memory Bridge is a personal project for syncing VRChat screenshots from a Windows PC to a mobile gallery. It combines a Python Windows uploader, an Expo/React Native client, and Supabase for authentication, private photo storage, and invite-only shared albums. The public source is a development snapshot, not a hosted service or production release.
+
+## License
+
+No license is granted by default. See GitHub's documentation if you wish to permit reuse under a specific open-source license.

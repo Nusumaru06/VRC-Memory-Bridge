@@ -1,0 +1,6 @@
+{
+  "supabase_url":"https://YOUR_PROJECT.supabase.co",
+  "publishable_key":"YOUR_PUBLISHABLE_OR_ANON_KEY",
+  "photos_folder":"%USERPROFILE%\\Pictures\\VRChat",
+  "scan_interval_seconds":30
+}

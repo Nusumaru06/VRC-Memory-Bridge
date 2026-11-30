@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "VRC Memory Bridge",
+    "slug": "vrc-memory-bridge",
+    "scheme": "vrcmemorybridge",
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryAddUsageDescription": "写真をカメラロールに保存します。"
+      }
+    },
+    "android": {
+      "permissions": [
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "写真を表示します",
+          "savePhotosPermission": "写真を保存します",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-status-bar"
+    ]
+  }
+}

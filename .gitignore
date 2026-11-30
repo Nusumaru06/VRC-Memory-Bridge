@@ -1,0 +1,39 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*service-role*
+
+# Local user configuration, credentials and upload ledger
+windows/config.json
+windows/upload_history.json
+windows/credentials.json
+windows/*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Expo / JavaScript
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+
+# User images and dumps
+photos/
+screenshots/private/
+*.bak
+*.backup
+.DS_Store
+Thumbs.db
